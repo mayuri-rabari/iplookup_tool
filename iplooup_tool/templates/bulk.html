@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bulk IP Lookup</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@3.4.1/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gradient-to-br from-gray-800 via-slate-900 to-gray-800 text-white min-h-screen flex items-center justify-center p-4">
+  <div class="w-full max-w-3xl bg-slate-800 p-8 rounded-xl shadow-2xl transition-all hover:scale-[1.01]">
+    <div class="flex justify-between items-center mb-6">
+      <h1 class="text-3xl font-bold text-cyan-400">Bulk IP Lookup</h1>
+      <a href="/dashboard" class="text-sm text-gray-300 hover:underline">Back to Dashboard</a>
+    </div>
+    <form action="/bulk" method="post" enctype="multipart/form-data" class="space-y-4">
+      <label class="block text-gray-300 font-semibold mb-1" for="ipfile">Upload File (.txt with IPs):</label>
+      <input type="file" name="ipfile" id="ipfile" accept=".txt" required
+        class="file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-cyan-600 file:text-white hover:file:bg-cyan-700 cursor-pointer bg-slate-700 p-2 rounded-md w-full" />
+      <button type="submit"
+        class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-6 rounded-lg transition w-full">
+        Lookup Bulk IPs
+      </button>
+    </form>
+  </div>
+</body>
+</html>

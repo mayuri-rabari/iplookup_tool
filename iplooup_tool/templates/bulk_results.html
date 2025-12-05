@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bulk IP Lookup Results</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@3.4.1/dist/tailwind.min.css" rel="stylesheet"/>
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-gray-900 to-black text-white min-h-screen">
+
+  <!-- Header -->
+  <header class="bg-slate-900 py-4 px-6 shadow flex justify-between items-center">
+    <h1 class="text-2xl font-bold text-cyan-400">Bulk IP Lookup Results</h1>
+    <nav>
+      <a href="/dashboard" class="bg-cyan-600 hover:bg-cyan-700 px-4 py-2 rounded text-white text-sm transition">Dashboard</a>
+      <a href="/logout" class="ml-4 bg-red-600 hover:bg-red-700 px-4 py-2 rounded text-white text-sm transition">Logout</a>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="px-6 py-8">
+    <div class="bg-slate-800 p-6 rounded-xl shadow-xl">
+      <h2 class="text-xl font-semibold text-cyan-300 mb-4">Results for Uploaded IPs</h2>
+      {% if results %}
+        <div class="overflow-x-auto">
+          <table class="min-w-full text-sm text-left text-gray-200 table-auto">
+            <thead class="bg-slate-700 text-gray-300 uppercase text-xs">
+              <tr>
+                <th class="py-3 px-4">IP</th>
+                <th class="py-3 px-4">Country</th>
+                <th class="py-3 px-4">Region</th>
+                <th class="py-3 px-4">City</th>
+                <th class="py-3 px-4">ISP</th>
+                <th class="py-3 px-4">Threat Score</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for result in results %}
+              <tr class="border-b border-slate-700 hover:bg-slate-700 transition">
+                <td class="py-2 px-4">{{ result.ip }}</td>
+                <td class="py-2 px-4">{{ result.country }}</td>
+                <td class="py-2 px-4">{{ result.region }}</td>
+                <td class="py-2 px-4">{{ result.city }}</td>
+                <td class="py-2 px-4">{{ result.org }}</td>
+                <td class="py-2 px-4">
+                  <span class="px-2 py-1 rounded bg-opacity-20
+                    {% if result.threat_score >= 8 %}
+                      bg-red-600 text-red-400
+                    {% elif result.threat_score >= 5 %}
+                      bg-yellow-600 text-yellow-400
+                    {% else %}
+                      bg-green-600 text-green-400
+                    {% endif %}
+                  ">
+                    {{ result.threat_score }}
+                  </span>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <div class="mt-6 flex gap-4">
+          <a href="/dashboard" class="bg-purple-600 hover:bg-purple-700 px-5 py-2 rounded-lg transition text-white font-medium">Back to Dashboard</a>
+          <a href="/download-pdf" class="bg-emerald-600 hover:bg-emerald-700 px-5 py-2 rounded-lg transition text-white font-medium">Download PDF</a>
+        </div>
+      {% else %}
+        <p class="text-gray-400">No results found for uploaded file.</p>
+      {% endif %}
+    </div>
+  </main>
+</body>
+</html>
